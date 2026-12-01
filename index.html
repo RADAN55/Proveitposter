@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prove It Poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly classroom handout, plain words, big targets
+   IDEA: a bulletin-board assignment sheet on yellow construction paper
+   PICTURE: the five steps as big numbered stickers, then the topic cards
+   COLOUR and TYPE: yellow paper, ink, one blue accent for links; Luckiest Guy + Lexend
+   LAYOUT: title band, steps strip, topic grid by category, checklist; prints on letter */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#0f1a2e);--paper:light-dark(#ffd23f,#1d2b47);--card:light-dark(#ffffff,#16223a);--ink:light-dark(#141414,#f3f1ea);--muted:light-dark(#4a4a4a,#c4c8d4);--line:light-dark(#141414,#8b95ad);--link:light-dark(#1747b8,#8fb4ff);--pick:light-dark(#fff1b8,#2c3d63)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Lexend',system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.hero{background:var(--paper);border-bottom:3px solid var(--line)}
+h1{font-family:'Luckiest Guy',cursive;font-weight:400;font-size:clamp(44px,8vw,84px);line-height:1;margin:0;letter-spacing:2px;color:#fff;-webkit-text-stroke:3px #141414;paint-order:stroke fill;text-wrap:balance}
+:root[data-theme=dark] h1{color:var(--paper);-webkit-text-stroke:3px #ffd23f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) h1{color:#1d2b47;-webkit-text-stroke:3px #ffd23f}}
+.sub{font-size:clamp(17px,2.2vw,21px);font-weight:600;margin:10px 0 0}
+.es{font-style:italic;color:var(--muted);font-weight:400}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 16px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;list-style:none;padding:0;margin:0}
+.steps li{background:var(--card);border:2.5px solid var(--line);border-radius:18px;padding:14px 14px 16px;position:relative}
+.num{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--paper);border:2.5px solid var(--line);font-family:'Luckiest Guy',cursive;font-size:22px;margin-bottom:6px}
+.steps b{display:block;font-size:19px}
+.steps p{margin:4px 0 0;font-size:15px}
+.mine{margin-top:18px;border:2.5px dashed var(--line);border-radius:14px;padding:12px 16px;font-weight:600;background:var(--card)}
+.cat{margin:26px 0 10px;font-size:18px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.t{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.t.on{background:var(--pick);border-width:3.5px}
+.q{font-weight:700;font-size:16.5px;line-height:1.3}
+.q small{font-weight:400;font-style:italic;color:var(--muted);display:block;font-size:14px;margin-top:2px}
+.t a{color:var(--link);font-weight:600;font-size:15px;text-underline-offset:3px}
+.t button{align-self:flex-start;margin-top:auto;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 15px 'Lexend',sans-serif;cursor:pointer}
+.t.on button{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.check{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;list-style:none;padding:0;margin:0}
+.check label{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-weight:600;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:#1747b8}
+.pitch{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:16px 20px;font-size:17px}
+.pitch p{margin:4px 0}
+.note{font-size:13px;color:var(--muted);margin-top:22px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}}
+@media print{
+ :root{color-scheme:light}body{background:#fff;font-size:12px}.band{padding:14px 28px}.hero{background:#fff;border-bottom:2px solid #000}
+ h1{font-size:44px}.steps{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.steps li{padding:8px}.steps p{font-size:11px}.steps b{font-size:14px}
+ .num{width:26px;height:26px;font-size:15px;background:#fff}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.t{padding:6px 8px;break-inside:avoid}
+ .q{font-size:12.5px}.q small{font-size:11px}.t a{font-size:11px;color:#000}.t button,.mine{display:none}.cat{margin:10px 0 4px;font-size:13px}
+ h2{font-size:18px;margin-bottom:6px}.check label{min-height:0;padding:4px 8px}.pitch{padding:8px 12px;font-size:12px}
+}
+</style>
+</head>
+<body>
+<header class="hero band">
+<div class="wrap">
+<h1>PROVE IT POSTER</h1>
+<p class="sub">Pick a topic. Read. Make a poster. Teach it in 60 seconds.<br><span class="es">Elige un tema. Lee. Haz un póster. Preséntalo en 60 segundos.</span></p>
+</div>
+</header>
+
+<main>
+<section class="band">
+<div class="wrap">
+<h2>Directions · Instrucciones</h2>
+<ol class="steps">
+<li><span class="num">1</span><b>Pick</b><p>Choose one topic below. Press <i>I pick this</i>.</p><p class="es">Elige un tema.</p></li>
+<li><span class="num">2</span><b>Read</b><p>Open the link. Find <b>1 number</b> and <b>1 fact</b>.</p><p class="es">Busca un número y un dato.</p></li>
+<li><span class="num">3</span><b>Write</b><p>Your claim: <i>I think ___ because ___.</i></p><p class="es">Creo que ___ porque ___.</p></li>
+<li><span class="num">4</span><b>Make</b><p>Your poster: question, claim (big!), number, fact, picture, 3 words, source name.</p></li>
+<li><span class="num">5</span><b>Present</b><p>60 seconds. Use the pitch frame at the bottom.</p><p class="es">Presenta en 60 segundos.</p></li>
+</ol>
+<div class="mine" id="mine" aria-live="polite">My topic: none yet · Mi tema: ninguno todavía</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<h2>Topics + sources · Temas y fuentes</h2>
+<div id="topics"></div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<h2>Poster checklist · Lista</h2>
+<ul class="check">
+<li><label><input type="checkbox"> Question</label></li>
+<li><label><input type="checkbox"> Claim (big!)</label></li>
+<li><label><input type="checkbox"> 1 number</label></li>
+<li><label><input type="checkbox"> 1 fact</label></li>
+<li><label><input type="checkbox"> Picture</label></li>
+<li><label><input type="checkbox"> 3 new words</label></li>
+<li><label><input type="checkbox"> Source name</label></li>
+</ul>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<h2>60-second pitch · Presentación</h2>
+<div class="pitch">
+<p>My question is ______________.</p>
+<p>I think ______________ because ______________.</p>
+<p>The source says ______________.</p>
+<p>So, ______________.</p>
+<p class="es">Mi pregunta es… Creo que… porque… La fuente dice… Por eso…</p>
+</div>
+<p class="note">Sources are real websites written for adults; ask your teacher for help with hard words. Sources gathered December 1, 2026.</p>
+</div>
+</section>
+</main>
+
+<script>
+{
+const T=[
+["School life · La escuela",[
+["Should school start later?","¿Debe empezar la escuela más tarde?","CDC: Sleep and school start times","https://www.cdc.gov/healthy-schools/sleep/index.html"],
+["Should students wear uniforms?","¿Deben usar uniforme los estudiantes?","GreatSchools: Uniforms pros and cons","https://www.greatschools.org/gk/parenting/quality-education/school-uniforms/"],
+["Should weekend homework be banned?","¿Se debe prohibir la tarea los fines de semana?","Stanford: Too much homework","https://news.stanford.edu/stories/2014/03/too-much-homework-031014"],
+["Should everyone learn a second language?","¿Todos deben aprender otro idioma?","Frontiers for Young Minds: Second language","https://kids.frontiersin.org/articles/10.3389/frym.2023.844499"]]],
+["Health · La salud",[
+["Should energy drinks be sold to teens?","¿Se deben vender bebidas energéticas a adolescentes?","CDC: The Buzz on Energy Drinks","https://www.cdc.gov/school-nutrition/energy-drinks/index.html"],
+["Should schools sell only healthy snacks?","¿Deben las escuelas vender solo comida saludable?","CDC: Smart Snacks in Schools","https://www.cdc.gov/school-nutrition/school-meals/smart-snacks.html"],
+["Is breakfast the most important meal?","¿Es el desayuno la comida más importante?","University of Leeds: Breakfast and grades","https://www.leeds.ac.uk/news/article/4500/skipping_breakfast_linked_to_lower_gcse_grades"]]],
+["Technology · La tecnología",[
+["Should phones be allowed in class?","¿Se deben permitir los celulares en clase?","Pew Research: Teachers and phones","https://pewresearch.org/short-reads/2024/06/12/72-percent-of-us-high-school-teachers-say-cellphone-distraction-is-a-major-problem-in-the-classroom/"],
+["Is social media good for teens?","¿Son buenas las redes sociales para los adolescentes?","U.S. Surgeon General: Social media","https://surgeongeneral.gov/ymh-social-media"],
+["Should students use AI for homework?","¿Deben usar inteligencia artificial para la tarea?","Pew Research: Teens and ChatGPT","https://www.pewresearch.org/short-reads/2025/01/15/about-a-quarter-of-us-teens-have-used-chatgpt-for-schoolwork"],
+["Are video games good for your brain?","¿Son buenos los videojuegos para el cerebro?","NIH: Video games and the brain","https://nih.gov/news-events/news-releases/video-gaming-may-be-associated-better-cognitive-performance-children"]]],
+["Community and the world · La comunidad y el mundo",[
+["Should teens work during the school year?","¿Deben trabajar los adolescentes durante la escuela?","Research study: Teen jobs and school","https://pmc.ncbi.nlm.nih.gov/articles/PMC7822572"],
+["Should towns build more parks or more stores?","¿Más parques o más tiendas?","NRPA: Benefits of parks","https://www.nrpa.org/benefitsofparks"],
+["Should plastic bags be banned?","¿Se deben prohibir las bolsas de plástico?","Popular Science: Plastic bag bans","https://www.popsci.com/environment/plastic-bag-bans-working/"],
+["Should the voting age be 16?","¿Debe ser 16 la edad para votar?","Britannica ProCon: Voting age debate","https://britannica.com/procon/voting-age-debate"]]]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let n=0;
+const box=document.getElementById('topics');
+box.innerHTML=T.map(([cat,items])=>`<div class="cat">${esc(cat)}</div><div class="grid">${items.map(([q,es,src,url])=>{n++;return `<div class="t" id="t${n}"><div class="q">${n}. ${esc(q)}<small>${esc(es)}</small></div><a href="${esc(url)}" target="_blank" rel="noopener">${esc(src)} ↗</a><button type="button" data-i="${n}" aria-pressed="false">I pick this</button></div>`}).join('')}</div>`).join('');
+const mine=document.getElementById('mine');
+function pick(i){
+ document.querySelectorAll('.t').forEach(t=>{const on=t.id==='t'+i;t.classList.toggle('on',on);const b=t.querySelector('button');b.textContent=on?'My topic ✓':'I pick this';b.setAttribute('aria-pressed',on)});
+ const t=document.getElementById('t'+i);
+ if(t){mine.textContent='My topic: '+t.querySelector('.q').firstChild.textContent+' · Mi tema'}
+ try{localStorage.setItem('proveit-pick',i)}catch(e){}
+}
+box.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)pick(b.dataset.i)});
+try{const s=localStorage.getItem('proveit-pick');if(s)pick(s)}catch(e){}
+}
+</script>
+</body>
+</html>
