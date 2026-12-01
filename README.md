@@ -7,6 +7,7 @@ The page has:
 - Five numbered directions (Pick, Read, Write, Make, Present) in English and Spanish
 - 15 topic cards in four groups (school life, health, technology, community), each with the question and source name in English and Spanish and a link to the source (sources are in English)
 - An "I pick this" button that highlights the student's topic (saved on that device only)
+- A finished example poster (school start times) with a model 60-second pitch, in both languages
 - A poster checklist and a 60-second pitch frame in both languages
 - A print layout that fits the topics in three columns
 

@@ -58,6 +58,18 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .check input{width:22px;height:22px;flex:none;accent-color:#1747b8}
 .pitch{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:16px 20px;font-size:17px}
 .pitch p{margin:6px 0}
+.ex{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:var(--paper);border:3px solid var(--line);border-radius:20px;padding:22px 18px 18px}
+.ex .part{background:var(--card);border:2.5px solid var(--line);border-radius:14px;padding:10px 14px}
+.ex .part p{margin:6px 0 0}
+.ex .full{grid-column:1/-1}
+.ex .claim{border-width:4px;text-align:center}
+.tag{display:inline-block;border:2px solid var(--line);border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:700;letter-spacing:.5px}
+.big{font-family:'Luckiest Guy',cursive;font-size:clamp(26px,4vw,40px);line-height:1.1;letter-spacing:1px}
+[data-lang=both] .big.es,[data-lang=both] .big .es{font-size:.7em}
+.big2{font-size:20px;font-weight:700}
+.stamp{position:absolute;top:-14px;right:18px;background:var(--card);border:3px solid var(--line);padding:2px 12px;font-weight:700;letter-spacing:3px;transform:rotate(3deg)}
+.ex svg{color:var(--ink);display:block;margin-top:6px}
+@media(max-width:600px){.ex{grid-template-columns:minmax(0,1fr)}}
 .note{font-size:13.5px;color:var(--muted);margin-top:22px}
 @media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}}
@@ -102,6 +114,43 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <p class="en">Talk for 60 seconds. Use the pitch frame at the bottom.</p><p class="es">Habla por 60 segundos. Usa el modelo de abajo.</p></li>
 </ol>
 <div class="mine" id="mine" aria-live="polite"><span class="en">My topic: none yet</span><span class="es">Mi tema: ninguno todavía</span></div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0" id="example">
+<div class="wrap">
+<h2><span class="en">Example poster</span><span class="esi">Póster de ejemplo</span></h2>
+<p style="margin:-6px 0 14px"><span class="en">This is what a finished poster can look like. Make yours about a <b>different</b> topic.</span><span class="es">Así puede verse un póster terminado. Haz el tuyo sobre un tema <b>diferente</b>.</span></p>
+<div class="ex">
+<div class="stamp"><span class="en">EXAMPLE</span><span class="esi">EJEMPLO</span></div>
+<div class="part full"><span class="tag"><span class="en">QUESTION</span><span class="esi">PREGUNTA</span></span>
+<p class="big2"><span class="en">Should school start later?</span><span class="es">¿Debe empezar la escuela más tarde?</span></p></div>
+<div class="part full claim"><span class="tag"><span class="en">MY CLAIM</span><span class="esi">MI AFIRMACIÓN</span></span>
+<p class="big"><span class="en">START HIGH SCHOOL AT 8:30!</span><span class="es">¡QUE LA ESCUELA EMPIECE A LAS 8:30!</span></p>
+<p><span class="en">I think high school should start later because most teens do not get enough sleep.</span><span class="es">Creo que la escuela secundaria debe empezar más tarde porque la mayoría de los adolescentes no duermen lo suficiente.</span></p></div>
+<div class="part"><span class="tag"><span class="en">1 NUMBER</span><span class="esi">1 NÚMERO</span></span>
+<p><span class="en">In 2025, only about <b>1 in 4</b> high school students got 8 hours of sleep on a school night.</span><span class="es">En 2025, solo <b>1 de cada 4</b> estudiantes de secundaria durmió 8 horas en una noche de escuela.</span></p></div>
+<div class="part"><span class="tag"><span class="en">1 FACT</span><span class="esi">1 DATO</span></span>
+<p><span class="en">Doctors (the American Academy of Pediatrics) say high schools should start <b>no earlier than 8:30 AM</b>.</span><span class="es">Los médicos (la Academia Americana de Pediatría) dicen que las escuelas secundarias deben empezar <b>no antes de las 8:30 a. m.</b></span></p></div>
+<div class="part"><span class="tag"><span class="en">PICTURE</span><span class="esi">DIBUJO</span></span>
+<svg viewBox="0 0 260 110" width="100%" height="110" role="img" aria-label="Four students: only one is rested">
+<g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+<g><circle cx="35" cy="34" r="16" fill="#ffd23f"/><path d="M28 32h4M38 32h4M29 41q6 5 12 0"/><path d="M15 90q20-36 40 0"/></g>
+<g><circle cx="100" cy="34" r="16"/><path d="M92 33l6 2M108 33l-6 2M94 44h12"/><path d="M80 90q20-36 40 0"/></g>
+<g><circle cx="165" cy="34" r="16"/><path d="M157 33l6 2M173 33l-6 2M159 44h12"/><path d="M145 90q20-36 40 0"/></g>
+<g><circle cx="230" cy="34" r="16"/><path d="M222 33l6 2M238 33l-6 2M224 44h12"/><path d="M210 90q20-36 40 0"/></g>
+</g>
+<text x="130" y="107" text-anchor="middle" font-family="Lexend" font-size="13" fill="currentColor">1 of 4 rested · 1 de 4 descansado</text>
+</svg></div>
+<div class="part"><span class="tag"><span class="en">3 NEW WORDS</span><span class="esi">3 PALABRAS NUEVAS</span></span>
+<p><b>recommend</b>: <span class="en">to say what is best</span><span class="es">recomendar</span><br><b>average</b>: <span class="en">usual or normal</span><span class="es">promedio</span><br><b>delay</b>: <span class="en">to make later</span><span class="es">retrasar</span></p></div>
+<div class="part full"><span class="tag"><span class="en">SOURCE</span><span class="esi">FUENTE</span></span>
+<p>CDC: Sleep and school start times · CDC Youth Risk Behavior Survey (2025)</p></div>
+</div>
+<div class="pitch" style="margin-top:14px">
+<p><b><span class="en">Example pitch (60 seconds):</span><span class="esi">Presentación de ejemplo:</span></b></p>
+<p><span class="en">"My question is: Should school start later? I think high school should start at 8:30 because most teens do not get enough sleep. The CDC says only 1 in 4 high school students got 8 hours of sleep. Doctors say high schools should not start before 8:30. So, let's start school later!"</span><span class="es">"Mi pregunta es: ¿Debe empezar la escuela más tarde? Creo que la escuela secundaria debe empezar a las 8:30 porque la mayoría de los adolescentes no duermen lo suficiente. El CDC dice que solo 1 de cada 4 estudiantes de secundaria durmió 8 horas. Los médicos dicen que las escuelas secundarias no deben empezar antes de las 8:30. ¡Por eso, empecemos la escuela más tarde!"</span></p>
+</div>
 </div>
 </section>
 
